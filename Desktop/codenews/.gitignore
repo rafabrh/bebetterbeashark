@@ -1,0 +1,61 @@
+# --------------------------
+# Build e dependências
+# --------------------------
+/target/
+**/target/
+
+# --------------------------
+# Logs e temporários
+# --------------------------
+*.log
+*.tmp
+*.temp
+
+# --------------------------
+# Artefatos do sistema operacional
+# --------------------------
+*.DS_Store
+Thumbs.db
+
+# --------------------------
+# Arquivos de IDE
+# --------------------------
+/.idea/
+*.iml
+*.ipr
+*.iws
+/.vscode/
+*.swp
+
+# --------------------------
+# Configuração do Maven
+# --------------------------
+/mvnw.cmd
+/mvnw
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# --------------------------
+# Arquivos de pacotes
+# --------------------------
+*.jar
+*.war
+*.ear
+
+# --------------------------
+# Arquivos compilados Java
+# --------------------------
+*.class
+
+# --------------------------
+# Configurações de sistema
+# --------------------------
+.classpath
+.project
+.settings/
+
+# --------------------------
+# Outras pastas temporárias
+# --------------------------
+/build/
+/out/
