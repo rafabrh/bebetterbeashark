@@ -54,8 +54,8 @@ export function TaskItem({ dayId, task, isToday, containerRef }: Props) {
       layout
       initial={{ opacity: 0, y: 8, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -6, scale: 0.97 }}
-      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      exit={{ opacity: 0, x: -20, scale: 0.95 }}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       className={clsx(
@@ -65,6 +65,7 @@ export function TaskItem({ dayId, task, isToday, containerRef }: Props) {
           : "hover:bg-white/[0.03]"
       )}
     >
+      {/* Checkbox */}
       <button
         ref={checkRef}
         type="button"
@@ -72,11 +73,11 @@ export function TaskItem({ dayId, task, isToday, containerRef }: Props) {
         aria-pressed={task.completed}
         aria-label={task.completed ? "Marcar como pendente" : "Concluir tarefa"}
         className={clsx(
-          "focus-ring relative mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all",
+          "focus-ring relative mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all duration-200",
           task.completed
-            ? "border-shark bg-shark text-white"
+            ? "border-shark bg-shark text-white shadow-glow"
             : isToday
-              ? "border-shark/40 bg-transparent hover:border-shark hover:bg-shark/10"
+              ? "border-shark/40 bg-transparent hover:border-shark hover:bg-shark/10 hover:shadow-glow"
               : "border-white/20 bg-transparent hover:border-shark-soft hover:bg-shark/10"
         )}
       >
@@ -95,6 +96,7 @@ export function TaskItem({ dayId, task, isToday, containerRef }: Props) {
         )}
       </button>
 
+      {/* Task text */}
       <div className="min-w-0 flex-1">
         {editing ? (
           <input
@@ -112,7 +114,7 @@ export function TaskItem({ dayId, task, isToday, containerRef }: Props) {
               }
             }}
             className={clsx(
-              "w-full rounded-md border-b px-0 py-0 text-[15px] leading-snug outline-none",
+              "w-full rounded-md border-b px-0 py-0 text-[15px] leading-snug outline-none transition-colors",
               isToday
                 ? "border-shark/40 text-foam caret-cyan"
                 : "border-white/20 text-foam caret-shark-soft"
@@ -126,7 +128,7 @@ export function TaskItem({ dayId, task, isToday, containerRef }: Props) {
               if (e.detail === 2) return;
             }}
             className={clsx(
-              "relative block w-full cursor-text text-left text-[15px] leading-snug transition-all",
+              "relative block w-full cursor-text text-left text-[15px] leading-snug transition-all duration-300",
               task.completed
                 ? "text-steel-dark opacity-45"
                 : "text-foam"
@@ -146,12 +148,13 @@ export function TaskItem({ dayId, task, isToday, containerRef }: Props) {
         )}
       </div>
 
+      {/* Action buttons */}
       <div
         className={clsx(
-          "flex shrink-0 items-center gap-1 transition-opacity",
+          "flex shrink-0 items-center gap-1 transition-all duration-200",
           hover || editing
-            ? "opacity-100"
-            : "pointer-events-none opacity-0"
+            ? "translate-x-0 opacity-100"
+            : "pointer-events-none translate-x-2 opacity-0"
         )}
       >
         {!editing && (

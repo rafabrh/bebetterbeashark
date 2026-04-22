@@ -1,6 +1,7 @@
 "use client";
 
 import clsx from "clsx";
+import { motion } from "motion/react";
 
 type Props = {
   done: number;
@@ -20,16 +21,20 @@ export function ProgressDots({ done, total, isToday }: Props) {
             isToday ? "text-steel" : "text-steel-dark"
           )}
         >
-          {total === 0 ? "nenhuma tarefa" : `${done} de ${total} conclu\u00eddas`}
+          {total === 0 ? "nenhuma tarefa" : `${done} de ${total} concluídas`}
         </span>
-        <span
+        <motion.span
+          key={pct}
+          initial={{ scale: 1.2, opacity: 0.6 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 400, damping: 20 }}
           className={clsx(
             "text-[13px] font-medium num-tabular",
             isToday ? "text-cyan" : "text-shark-soft"
           )}
         >
           {pct}%
-        </span>
+        </motion.span>
       </div>
 
       <div
@@ -38,15 +43,29 @@ export function ProgressDots({ done, total, isToday }: Props) {
           isToday ? "bg-shark/15" : "bg-white/[0.06]"
         )}
       >
-        <div
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: `${pct}%` }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className={clsx(
-            "absolute inset-y-0 left-0 rounded-full transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "absolute inset-y-0 left-0 rounded-full",
             isToday
               ? "bg-gradient-to-r from-shark to-cyan"
               : "bg-gradient-to-r from-shark-deep to-shark-soft"
           )}
-          style={{ width: `${pct}%` }}
         />
+        {/* Shimmer on progress */}
+        {pct > 0 && (
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 rounded-full opacity-30"
+            style={{
+              width: `${pct}%`,
+              background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)",
+              backgroundSize: "200% 100%",
+              animation: "shimmer 2.4s linear infinite",
+            }}
+          />
+        )}
       </div>
     </div>
   );

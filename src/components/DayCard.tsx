@@ -16,6 +16,13 @@ type Props = {
   position: number;
 };
 
+const EMPTY_MESSAGES = [
+  { main: "Águas calmas por aqui.", sub: "adicione sua primeira tarefa" },
+  { main: "Nenhuma presa à vista.", sub: "lance a isca abaixo" },
+  { main: "Território livre.", sub: "marque seu território" },
+  { main: "Oceano aberto.", sub: "comece a caçar" },
+];
+
 export function DayCard({ id, isToday, position }: Props) {
   const hasHydrated = useWeeklyStore((state) => state._hasHydrated);
   const tasks = useWeeklyStore((state) => state.days[id].tasks);
@@ -29,36 +36,51 @@ export function DayCard({ id, isToday, position }: Props) {
     [tasks]
   );
   const allDone = total > 0 && done === total;
+  const emptyMsg = EMPTY_MESSAGES[position % EMPTY_MESSAGES.length];
 
   return (
     <motion.article
       ref={cardRef}
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-30px" }}
       transition={{
-        duration: 0.55,
+        duration: 0.6,
         delay: 0.06 * position,
         ease: [0.22, 1, 0.36, 1],
       }}
+      whileHover={{
+        y: -2,
+        transition: { duration: 0.25, ease: "easeOut" },
+      }}
       className={clsx(
-        "group relative flex flex-col overflow-hidden rounded-[22px] transition-all duration-300",
+        "group card-glow relative flex flex-col overflow-hidden rounded-[22px] transition-all duration-300",
         "ocean-texture",
         isToday
           ? "border border-shark/40 bg-deep shadow-card-today ring-1 ring-shark/20"
           : "border border-white/[0.06] bg-deep/70 shadow-card hover:border-shark/20 hover:shadow-card-hover"
       )}
     >
+      {/* Today indicator with pulse */}
       {isToday && (
-        <span
+        <motion.span
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.3 + 0.06 * position, type: "spring" }}
           aria-hidden
-          className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-shark px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.24em] text-white"
+          className="absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-full bg-shark px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.24em] text-white shadow-glow"
         >
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/80" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
           </span>
           hoje
-        </span>
+        </motion.span>
+      )}
+
+      {/* Subtle top accent line for today */}
+      {isToday && (
+        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-shark to-transparent" />
       )}
 
       <header className="relative px-5 pb-4 pt-5">
@@ -80,8 +102,10 @@ export function DayCard({ id, isToday, position }: Props) {
           <span
             aria-hidden
             className={clsx(
-              "text-[64px] font-light leading-none",
-              isToday ? "text-shark/20" : "text-white/[0.04]"
+              "text-[64px] font-light leading-none transition-colors duration-500",
+              isToday
+                ? "text-shark/20 group-hover:text-shark/30"
+                : "text-white/[0.04] group-hover:text-shark/10"
             )}
           >
             {meta.letter}
@@ -94,8 +118,8 @@ export function DayCard({ id, isToday, position }: Props) {
       <div
         aria-hidden
         className={clsx(
-          "mx-5 h-px",
-          isToday ? "bg-shark/20" : "bg-white/[0.06]"
+          "mx-5 h-px transition-colors duration-300",
+          isToday ? "bg-shark/20" : "bg-white/[0.06] group-hover:bg-shark/10"
         )}
       />
 
@@ -114,7 +138,10 @@ export function DayCard({ id, isToday, position }: Props) {
         </AnimatePresence>
 
         {hasHydrated && tasks.length === 0 && (
-          <li
+          <motion.li
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
             className={clsx(
               "mx-2 mt-1 rounded-xl border border-dashed px-4 py-6 text-center",
               isToday
@@ -122,11 +149,11 @@ export function DayCard({ id, isToday, position }: Props) {
                 : "border-white/10 text-steel-dark"
             )}
           >
-            <p className="text-sm">nada por aqui ainda.</p>
+            <p className="text-sm">{emptyMsg.main}</p>
             <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em]">
-              escreva a primeira tarefa abaixo
+              {emptyMsg.sub}
             </p>
-          </li>
+          </motion.li>
         )}
       </ul>
 
@@ -143,7 +170,7 @@ export function DayCard({ id, isToday, position }: Props) {
                 : "text-steel-dark hover:bg-white/5 hover:text-foam"
             )}
           >
-            limpar conclu\u00eddas · {done}
+            limpar concluídas · {done}
           </button>
         )}
       </div>
@@ -151,12 +178,13 @@ export function DayCard({ id, isToday, position }: Props) {
       <AnimatePresence>
         {allDone && (
           <motion.div
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
+            initial={{ opacity: 0, y: -8, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.9 }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
             className="pointer-events-none absolute inset-x-0 top-0 flex justify-center"
           >
-            <span className="mt-2 rounded-full bg-shark/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.24em] text-shark-soft">
+            <span className="mt-2 rounded-full bg-gradient-to-r from-shark/20 to-cyan/20 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.24em] text-cyan shadow-glow-cyan">
               dia dominado
             </span>
           </motion.div>

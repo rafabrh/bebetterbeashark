@@ -59,7 +59,10 @@ const config: Config = {
         "card-today":
           "0 4px 0 rgba(139,92,246,0.1), 0 30px 60px -20px rgba(10,14,26,0.6), 0 0 0 1px rgba(139,92,246,0.3)",
         glow: "0 0 20px rgba(139,92,246,0.15), 0 0 60px rgba(139,92,246,0.05)",
-        "glow-cyan": "0 0 20px rgba(34,211,238,0.15), 0 0 60px rgba(34,211,238,0.05)",
+        "glow-cyan":
+          "0 0 20px rgba(34,211,238,0.15), 0 0 60px rgba(34,211,238,0.05)",
+        "glow-intense":
+          "0 0 30px rgba(139,92,246,0.2), 0 0 80px rgba(139,92,246,0.08), 0 20px 60px -20px rgba(10,14,26,0.6)",
       },
       keyframes: {
         "stamp-in": {
@@ -87,14 +90,26 @@ const config: Config = {
           "0%": { transform: "translateX(-100%)" },
           "100%": { transform: "translateX(100%)" },
         },
+        "breathe": {
+          "0%, 100%": { transform: "scale(1)", opacity: "0.6" },
+          "50%": { transform: "scale(1.05)", opacity: "1" },
+        },
+        "slide-in-right": {
+          "0%": { transform: "translateX(20px)", opacity: "0" },
+          "100%": { transform: "translateX(0)", opacity: "1" },
+        },
       },
       animation: {
-        "stamp-in": "stamp-in 480ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
-        "strike-in": "strike-in 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards",
+        "stamp-in":
+          "stamp-in 480ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+        "strike-in":
+          "strike-in 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards",
         "float-up": "float-up 280ms ease-out forwards",
         shimmer: "shimmer 2s linear infinite",
         "pulse-glow": "pulse-glow 3s ease-in-out infinite",
         wave: "wave 8s linear infinite",
+        breathe: "breathe 4s ease-in-out infinite",
+        "slide-in-right": "slide-in-right 0.5s ease-out forwards",
       },
     },
   },
