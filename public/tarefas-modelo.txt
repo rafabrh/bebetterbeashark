@@ -1,0 +1,21 @@
+segunda
+- Tarefa 1
+- Tarefa 2
+
+terca
+- Tarefa 3
+
+quarta
+- Tarefa 4
+
+quinta
+- Tarefa 5
+
+sexta
+- Tarefa 6
+
+sabado
+- Tarefa 7
+
+domingo
+- Tarefa 8
